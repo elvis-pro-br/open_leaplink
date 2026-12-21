@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- windowFullscreen e windowLayoutInDisplayCutoutMode saíram daqui de
+         propósito. windowFullscreen liga FLAG_FULLSCREEN na janela, e com essa
+         flag o WindowInsetsController.show(statusBars()) de applyDisplayMode()
+         vira um nada: a barra de cima fica escondida para sempre. Era esse o
+         defeito relatado em campo em 07/10/2026 — "ele reserva o espaço, mas a
+         barra não aparece": o padding reservava a faixa e a barra, proibida
+         pela flag, nunca era desenhada. As duas agora são decididas em tempo
+         de execução, por modo de exibição. -->
+    <style name="Theme.LeapLink" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@android:color/black</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowContentOverlay">@null</item>
+    </style>
+
+    <!-- No LeapLink screen or starting-window preview before VIN authorization. -->
+    <style name="Theme.LeapLink.VinGate" parent="Theme.LeapLink">
+        <item name="android:windowIsTranslucent">true</item>
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:windowDisablePreview">true</item>
+        <item name="android:windowAnimationStyle">@null</item>
+        <item name="android:backgroundDimEnabled">false</item>
+    </style>
+
+    <!-- Invisible activity theme for CarAppActivity cluster binding.
+         The activity must launch to trigger Templates Host IPC binding,
+         but should not be visible on the main display. -->
+    <style name="Theme.LeapLink.InvisibleActivity" parent="@android:style/Theme.Translucent.NoTitleBar">
+        <item name="android:windowIsFloating">true</item>
+        <item name="android:windowIsTranslucent">true</item>
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:backgroundDimEnabled">false</item>
+        <item name="android:windowAnimationStyle">@null</item>
+        <item name="android:windowContentOverlay">@null</item>
+        <item name="android:windowNoTitle">true</item>
+    </style>
+</resources>

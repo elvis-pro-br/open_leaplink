@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">LeapLink</string>
+    <string name="a11y_probe_label">LeapLink — diagnóstico da tela</string>
+    <string name="a11y_probe_description">Registra nos logs de diagnóstico as janelas e os textos que a central mostra (inclusive avisos do sistema), para entender a LeapOS. Campos de senha não são lidos. Não toca em nada.</string>
+
+    <!--
+      Cartão de mídia do SmartDock da LeapOS, a barra inferior da central.
+      Até a 0.3.1 estes dois saíam como "OpenAutoLink" e "Not connected" —
+      o nome do projeto de origem, em inglês, na tela do carro.
+    -->
+    <string name="media_idle_title">LeapLink</string>
+    <string name="media_idle_subtitle">Desconectado</string>
+</resources>

@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Filtro USB do CarPlay e do Carlinkit — **desligado**.
+
+  Este arquivo não é referenciado por nenhum `<meta-data>` do manifesto. Está
+  aqui porque a parte chata deste filtro são os números em decimal, e porque
+  o LeapLink corta sem apagar: o recurso fica pronto e desligado, com a linha
+  que diz como voltar.
+
+  Por que desligado, e não junto do `usb_device_filter.xml`: um filtro
+  `ACTION_USB_DEVICE_ATTACHED` faz a central **abrir o LeapLink** quando o
+  aparelho é plugado. Com `FeatureFlags.PROTOCOL_CARPLAY` e `PROTOCOL_CARLINKIT`
+  desligados, plugar um iPhone abriria um app que não tem o que fazer com ele
+  — e tiraria da tela o que o usuário estava vendo. O reconhecimento que vale
+  hoje é o do catálogo em `transport/usb/UsbGadget.kt`, que nomeia o aparelho
+  quando o app já está aberto, sem pedir o primeiro plano.
+
+  Como ligar, quando um dos motores existir:
+
+  1. ligar a flag correspondente em `FeatureFlags.kt`;
+  2. no `AndroidManifest.xml`, acrescentar à activity que recebe o attach:
+     `<meta-data android:name="android.hardware.usb.action.USB_DEVICE_ATTACHED"
+                android:resource="@xml/usb_device_filter_protocols" />`
+     (um `<meta-data>` por nome; para somar aos dois filtros, juntar as
+     entradas num arquivo só — o Android lê um recurso por nome de
+     meta-dado, não uma lista).
+-->
+<resources>
+    <!--
+      iPhone, iPad e iPod: fabricante Apple, sem product-id.
+
+      Sem PID de propósito. A Apple troca de PID por modelo e por estado
+      (bloqueado, confiado, já reenumerado em CarPlay); uma lista de PIDs
+      envelheceria a cada aparelho novo. O mesmo critério do catálogo.
+    -->
+    <!-- Já está no usb_device_filter.xml ativo, por causa da sondagem do
+         CarPlay (FeatureFlags.CARPLAY_HANDSHAKE_PROBE). -->
+    <usb-device vendor-id="1452" /> <!-- 0x05AC Apple -->
+
+    <!--
+      Adaptadores de projeção. Aqui o product-id entra, porque o fabricante
+      0x1314 é do adaptador e não de uma família de aparelhos do usuário.
+    -->
+    <usb-device vendor-id="4884" product-id="5408" /> <!-- 0x1314:0x1520 -->
+    <usb-device vendor-id="4884" product-id="5409" /> <!-- 0x1314:0x1521 -->
+    <usb-device vendor-id="2276" product-id="448" />  <!-- 0x08E4:0x01C0, SKU alternativo -->
+</resources>

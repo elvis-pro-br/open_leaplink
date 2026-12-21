@@ -1,0 +1,4 @@
+[submodule "external/opencardev-aasdk"]
+	path = external/opencardev-aasdk
+	url = https://github.com/mossyhub/aasdk.git
+	branch = openautolink

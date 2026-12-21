@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ícone vazio do serviço de mídia: o painel do carro desenha o ícone da fonte
+     sobre a capa, e o do LeapLink não diz qual app toca a música. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M0,0h48v48h-48z" />
+</vector>

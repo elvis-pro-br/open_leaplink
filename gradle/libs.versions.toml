@@ -1,0 +1,69 @@
+[versions]
+agp = "8.7.3"
+kotlin = "2.1.0"
+core-ktx = "1.15.0"
+lifecycle = "2.8.7"
+activity-compose = "1.9.3"
+compose-bom = "2024.12.01"
+datastore-preferences = "1.1.1"
+kotlinx-coroutines = "1.9.0"
+kotlinx-serialization = "1.7.3"
+navigation-compose = "2.8.5"
+car-app = "1.7.0"
+media = "1.7.1"
+protobuf = "4.29.3"
+protobuf-plugin = "0.9.4"
+conscrypt = "2.5.3"
+nearby = "19.3.0"
+
+# Testing
+junit = "4.13.2"
+# 1.77 é o que está no cache offline do WSL; o upstream (DiPlay) usa 1.79.
+bouncycastle = "1.77"
+# mDNS preso à interface do Wi-Fi Direct no CarPlay sem fio; a mesma versão do DiPlay.
+jmdns = "3.6.3"
+turbine = "1.2.0"
+kotlinx-coroutines-test = "1.9.0"
+mockk = "1.13.13"
+
+[libraries]
+core-ktx = { module = "androidx.core:core-ktx", version.ref = "core-ktx" }
+lifecycle-runtime-ktx = { module = "androidx.lifecycle:lifecycle-runtime-ktx", version.ref = "lifecycle" }
+lifecycle-viewmodel-compose = { module = "androidx.lifecycle:lifecycle-viewmodel-compose", version.ref = "lifecycle" }
+lifecycle-runtime-compose = { module = "androidx.lifecycle:lifecycle-runtime-compose", version.ref = "lifecycle" }
+activity-compose = { module = "androidx.activity:activity-compose", version.ref = "activity-compose" }
+compose-bom = { module = "androidx.compose:compose-bom", version.ref = "compose-bom" }
+compose-ui = { module = "androidx.compose.ui:ui" }
+compose-ui-graphics = { module = "androidx.compose.ui:ui-graphics" }
+compose-ui-tooling-preview = { module = "androidx.compose.ui:ui-tooling-preview" }
+compose-material3 = { module = "androidx.compose.material3:material3" }
+compose-material-icons-extended = { module = "androidx.compose.material:material-icons-extended" }
+compose-ui-tooling = { module = "androidx.compose.ui:ui-tooling" }
+compose-ui-test-manifest = { module = "androidx.compose.ui:ui-test-manifest" }
+compose-ui-test-junit4 = { module = "androidx.compose.ui:ui-test-junit4" }
+datastore-preferences = { module = "androidx.datastore:datastore-preferences", version.ref = "datastore-preferences" }
+navigation-compose = { module = "androidx.navigation:navigation-compose", version.ref = "navigation-compose" }
+car-app = { module = "androidx.car.app:app", version.ref = "car-app" }
+car-app-automotive = { module = "androidx.car.app:app-automotive", version.ref = "car-app" }
+media = { module = "androidx.media:media", version.ref = "media" }
+kotlinx-coroutines-core = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-core", version.ref = "kotlinx-coroutines" }
+kotlinx-coroutines-android = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-android", version.ref = "kotlinx-coroutines" }
+kotlinx-serialization-json = { module = "org.jetbrains.kotlinx:kotlinx-serialization-json", version.ref = "kotlinx-serialization" }
+protobuf-javalite = { module = "com.google.protobuf:protobuf-javalite", version.ref = "protobuf" }
+conscrypt-android = { module = "org.conscrypt:conscrypt-android", version.ref = "conscrypt" }
+nearby-connections = { module = "com.google.android.gms:play-services-nearby", version.ref = "nearby" }
+
+# Testing
+junit = { module = "junit:junit", version.ref = "junit" }
+bouncycastle-prov = { module = "org.bouncycastle:bcprov-jdk18on", version.ref = "bouncycastle" }
+jmdns = { module = "org.jmdns:jmdns", version.ref = "jmdns" }
+turbine = { module = "app.cash.turbine:turbine", version.ref = "turbine" }
+kotlinx-coroutines-test = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-test", version.ref = "kotlinx-coroutines-test" }
+mockk = { module = "io.mockk:mockk", version.ref = "mockk" }
+
+[plugins]
+android-application = { id = "com.android.application", version.ref = "agp" }
+kotlin-android = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin" }
+kotlin-compose = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
+kotlin-serialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }
+protobuf = { id = "com.google.protobuf", version.ref = "protobuf-plugin" }

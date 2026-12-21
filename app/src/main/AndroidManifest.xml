@@ -1,0 +1,299 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Diagnóstico: instalar uma atualização do LeapLink pelo próprio app, com o motivo da recusa. -->
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.CHANGE_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+    <uses-permission android:name="android.permission.CHANGE_WIFI_STATE" />
+    <!-- CarPlay sem fio: o Bonjour (mDNS) que anuncia o receptor AirPlay na rede do grupo. -->
+    <uses-permission android:name="android.permission.CHANGE_WIFI_MULTICAST_STATE" />
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
+    <uses-permission android:name="com.leapmotor.media.MediaService.permission.ACCESS_SERVICE" />
+    <uses-permission android:name="com.leapmotor.autosdk.server.USE_SERVICE" />
+    <!-- Lista os pacotes da Leapmotor para montar o painel do motorista. -->
+    <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES"
+        tools:ignore="QueryAllPackagesPermission" />
+    <!-- Localização só para o hotspot local do sem fio (CarPlay e Android Auto): no
+         Android 11 e 12 o sistema não liga o hotspot sem ela. O app não lê posição. -->
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" android:maxSdkVersion="32" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" android:maxSdkVersion="32" />
+    <!-- Sem localização em segundo plano nem câmera, nem pelo merge de bibliotecas. -->
+    <uses-permission android:name="android.permission.ACCESS_BACKGROUND_LOCATION" tools:node="remove" />
+    <uses-permission android:name="android.permission.CAMERA" tools:node="remove" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MICROPHONE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_CONNECTED_DEVICE" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
+    <!-- Bluetooth permissions. BLUETOOTH_CONNECT is needed to read the head
+         unit's BT MAC address (Settings.Secure["bluetooth_address"] /
+         BluetoothAdapter.getAddress()) for the AA Service Discovery Response.
+         The other BLUETOOTH_* flags are kept as belt-and-suspenders for
+         AAOS BT adapters that gate getAddress() behind older permission
+         names; they cost nothing on modern API levels. -->
+    <uses-permission android:name="android.permission.BLUETOOTH" />
+    <uses-permission android:name="android.permission.BLUETOOTH_ADMIN" />
+    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
+    <uses-permission android:name="android.permission.BLUETOOTH_SCAN" />
+    <uses-permission android:name="android.permission.BLUETOOTH_ADVERTISE" />
+    <!-- Sem fio: o hotspot local do LeapLink (Android 13+). Não é usado para localizar. -->
+    <uses-permission android:name="android.permission.NEARBY_WIFI_DEVICES"
+        android:usesPermissionFlags="neverForLocation" />
+
+    <uses-permission android:name="androidx.car.app.NAVIGATION_TEMPLATES" />
+    <uses-permission android:name="androidx.car.app.ACCESS_SURFACE" />
+
+    <!-- Car permissions for VHAL property monitoring.
+         Only properties confirmed available on 2024 Blazer EV are used.
+         Signature-level on production GM; grantable via adb on non-Play Store emulators. -->
+    <uses-permission android:name="android.car.permission.CAR_SPEED" />
+    <uses-permission android:name="android.car.permission.CAR_ENERGY" />
+    <uses-permission android:name="android.car.permission.CAR_POWERTRAIN" />
+    <uses-permission android:name="android.car.permission.CAR_EXTERIOR_ENVIRONMENT" />
+    <uses-permission android:name="android.car.permission.CAR_INFO" />
+    <uses-permission android:name="android.car.permission.CAR_ENERGY_PORTS" />
+    <uses-permission android:name="android.car.permission.READ_CAR_DISPLAY_UNITS" />
+    <!-- Round-6 audit additions — dangerous-level perms grantable to normal apps.
+         CAR_MILEAGE unlocks PERF_ODOMETER; CAR_TIRES unlocks TIRE_PRESSURE per wheel;
+         CAR_DYNAMICS_STATE unlocks ABS_ACTIVE / TRACTION_CONTROL_ACTIVE. -->
+    <uses-permission android:name="android.car.permission.CAR_MILEAGE" />
+    <uses-permission android:name="android.car.permission.CAR_TIRES" />
+    <uses-permission android:name="android.car.permission.CAR_DYNAMICS_STATE" />
+
+    <!-- LeapLink: required=false, como o AutoPlay/Carlink que instala no C10. A LeapOS
+         pode não se declarar AAOS; nenhuma dessas features pode bloquear a instalação. -->
+    <uses-feature
+        android:name="android.hardware.type.automotive"
+        android:required="false" />
+    <uses-feature
+        android:name="android.hardware.bluetooth"
+        android:required="false" />
+    <uses-feature
+        android:name="android.hardware.microphone"
+        android:required="false" />
+    <uses-feature
+        android:name="android.hardware.location"
+        android:required="false" />
+    <uses-feature
+        android:name="android.hardware.location.gps"
+        android:required="false" />
+    <uses-feature
+        android:name="android.hardware.wifi"
+        android:required="false" />
+    <uses-feature
+        android:name="android.hardware.screen.landscape"
+        android:required="false" />
+
+    <!-- LeapLink: required=false. O Templates Host do Android for Cars pode nao existir
+         numa LeapOS (AAOS de fabricante que talvez nao embarque a stack do Google).
+         Com required=true o pacote nem instala. Confirmar com
+         `adb shell pm list features | grep templates_host`. -->
+    <uses-feature
+        android:name="android.software.car.templates_host"
+        android:required="false" />
+
+    <!-- USB Host feature (optional — don't block install on devices without it) -->
+    <uses-feature
+        android:name="android.hardware.usb.host"
+        android:required="false" />
+
+    <application
+        android:name=".OalApplication"
+        android:allowBackup="false"
+        android:networkSecurityConfig="@xml/network_security_config"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:label="@string/app_name"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.LeapLink">
+
+        <activity
+            android:name=".access.VinGateActivity"
+            android:exported="true"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden|uiMode|density|fontScale|locale|layoutDirection|navigation|touchscreen"
+            android:launchMode="singleTask"
+            android:theme="@style/Theme.LeapLink.VinGate"
+            android:windowSoftInputMode="stateAlwaysHidden">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <!-- Voice button investigation: see if GM routes voice as an Intent -->
+            <intent-filter>
+                <action android:name="android.intent.action.VOICE_COMMAND" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.ASSIST" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.speech.action.VOICE_SEARCH_HANDS_FREE" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+
+            <!-- AAOS Distraction Optimization — allows activity while driving -->
+            <meta-data
+                android:name="distractionOptimized"
+                android:value="true" />
+        </activity>
+
+        <!-- Mapa do CarPlay no painel do motorista (display 2). -->
+        <activity
+            android:name=".cluster.panel.PanelMapActivity"
+            android:exported="false"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden|uiMode|density|fontScale|locale|layoutDirection|navigation|touchscreen"
+            android:resizeableActivity="true"
+            android:excludeFromRecents="true"
+            android:taskAffinity="com.leaplink.app.panelmap"
+            android:theme="@android:style/Theme.DeviceDefault.NoActionBar.Fullscreen" />
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden|uiMode|density|fontScale|locale|layoutDirection|navigation|touchscreen"
+            android:screenOrientation="sensorLandscape"
+            android:launchMode="singleTask"
+            android:windowSoftInputMode="stateAlwaysHidden">
+            <meta-data android:name="distractionOptimized" android:value="true" />
+        </activity>
+
+        <!-- Hidden CarAppActivity — triggers Templates Host binding for cluster.
+             Not a launcher. Lives in separate task. Excluded from recents. -->
+        <activity
+            android:name="androidx.car.app.activity.CarAppActivity"
+            android:enabled="false"
+            android:exported="false"
+            android:launchMode="singleTask"
+            android:taskAffinity="com.leaplink.app.templates"
+            android:excludeFromRecents="true"
+            android:theme="@style/Theme.LeapLink.InvisibleActivity">
+            <meta-data
+                android:name="distractionOptimized"
+                android:value="true" />
+        </activity>
+
+        <!-- Cluster Navigation CarAppService (headless — no UI on main display) -->
+        <service
+            android:name=".audio.MicrophoneForegroundService"
+            android:exported="false"
+            android:foregroundServiceType="microphone" />
+
+        <service
+            android:name=".cluster.OalClusterService"
+            android:enabled="false"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="androidx.car.app.CarAppService" />
+                <category android:name="androidx.car.app.category.NAVIGATION" />
+                <category android:name="androidx.car.app.category.FEATURE_CLUSTER" />
+            </intent-filter>
+            <meta-data android:name="androidx.car.app.minCarApiLevel" android:value="6" />
+            <!-- LeapLink: removido `com.gm.homescreen.visibility` (meta-data proprietario da GM
+                 para ocultar do launcher do Blazer). Equivalente na LeapOS a confirmar via
+                 recon do firmware. O cluster em si pode nem existir na central
+                 Leapmotor; este CarAppService e candidato a remocao se nao houver cluster. -->
+        </service>
+
+        <!-- Required at application level — Templates Host reads minCarApiLevel
+             from application metadata, not from service element -->
+        <meta-data
+            android:name="androidx.car.app.minCarApiLevel"
+            android:value="6" />
+
+        <!-- Declares automotive app capabilities to Templates Host -->
+        <meta-data
+            android:name="com.android.automotive"
+            android:resource="@xml/automotive_app_desc" />
+
+        <!-- Application-level distraction optimization declaration -->
+        <meta-data
+            android:name="com.android.automotive.application.DISTRACTION_OPTIMIZED"
+            android:value="true" />
+
+
+        <!--
+          Apaga o APK da autoatualização depois que ele substituiu o app.
+
+          MY_PACKAGE_REPLACED é entregue só ao próprio app atualizado e é
+          isento das restrições de broadcast implícito do Android 8+, então um
+          receiver de manifesto funciona — e precisa ser de manifesto: no
+          instante da substituição não há processo nosso para registrar um
+          receiver em tempo de execução. `exported="false"` porque só o sistema
+          manda esta ação.
+        -->
+        <receiver
+            android:name=".update.UpdateCleanupReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+            </intent-filter>
+        </receiver>
+
+        <!-- iPhone pareado ligou o Bluetooth: abre o LeapLink e tenta o CarPlay sem fio.
+             ACL_CONNECTED é isento da restrição de broadcast implícito do Android 8+. -->
+        <receiver
+            android:name=".session.BluetoothAutoStartReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.bluetooth.device.action.ACL_CONNECTED" />
+            </intent-filter>
+        </receiver>
+
+        <!-- USB device attached handler — routes to MainActivity -->
+        <activity
+            android:name=".transport.usb.UsbAttachedActivity"
+            android:exported="true"
+            android:enabled="true"
+            android:directBootAware="true"
+            android:theme="@android:style/Theme.NoDisplay">
+            <intent-filter>
+                <action android:name="android.hardware.usb.action.USB_DEVICE_ATTACHED" />
+            </intent-filter>
+            <meta-data
+                android:name="android.hardware.usb.action.USB_DEVICE_ATTACHED"
+                android:resource="@xml/usb_device_filter" />
+        </activity>
+
+        <!-- Rede local do CarPlay por cabo. Proteção de bind exigida pelo Android. -->
+        <service
+            android:name=".transport.usb.carplay.network.CarPlayVpnService"
+            android:exported="false"
+            android:permission="android.permission.BIND_VPN_SERVICE">
+            <intent-filter>
+                <action android:name="android.net.VpnService" />
+            </intent-filter>
+            <!-- Sem sessão com fio não há o que tunelar: VPN sempre ativa não se aplica. -->
+            <meta-data
+                android:name="android.net.VpnService.SUPPORTS_ALWAYS_ON"
+                android:value="false" />
+        </service>
+
+        <!-- Media source for AAOS system UI, cluster, and steering wheel controls -->
+
+        <!-- Ícone transparente: o painel o desenha no canto da capa (ver ic_media_source_none). -->
+        <service
+            android:name=".media.OalMediaBrowserService"
+            android:exported="true"
+            android:icon="@drawable/ic_media_source_none">
+            <intent-filter>
+                <action android:name="android.media.browse.MediaBrowserService" />
+            </intent-filter>
+        </service>
+
+        <!-- Capa da música para o painel e a central: o AAOS só lê a capa por URI. -->
+        <provider
+            android:name=".media.AlbumArtProvider"
+            android:authorities="${applicationId}.albumart"
+            android:exported="true"
+            android:grantUriPermissions="true" />
+
+    </application>
+</manifest>

@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+      Google Accessory-mode devices (phone already switched to AOA).
+    -->
+    <usb-device vendor-id="6353" product-id="11520" /> <!-- 0x18D1:0x2D00 -->
+    <usb-device vendor-id="6353" product-id="11521" /> <!-- 0x18D1:0x2D01 (with ADB) -->
+
+    <!--
+      LeapLink v1 (somente cabo): abrir o app ao plugar o celular, antes da troca AOA.
+      Filtro por fabricante de celular, sem product-id, para não reagir a qualquer
+      dispositivo USB da central (o curinga <usb-device /> foi removido no upstream
+      por isso). Ao autorizar com "usar por padrão", as próximas conexões dispensam o
+      diálogo.
+    -->
+    <usb-device vendor-id="6353" />  <!-- 0x18D1 Google -->
+    <usb-device vendor-id="1256" />  <!-- 0x04E8 Samsung -->
+    <usb-device vendor-id="10007" /> <!-- 0x2717 Xiaomi / Redmi / POCO -->
+    <usb-device vendor-id="8888" />  <!-- 0x22B8 Motorola -->
+    <usb-device vendor-id="4817" />  <!-- 0x12D1 Huawei -->
+    <usb-device vendor-id="13211" /> <!-- 0x339B Honor -->
+    <usb-device vendor-id="8921" />  <!-- 0x22D9 OPPO / Realme / OnePlus recentes -->
+    <usb-device vendor-id="10864" /> <!-- 0x2A70 OnePlus -->
+    <usb-device vendor-id="11669" /> <!-- 0x2D95 vivo -->
+    <usb-device vendor-id="4100" />  <!-- 0x1004 LG -->
+    <usb-device vendor-id="4046" />  <!-- 0x0FCE Sony -->
+    <usb-device vendor-id="2821" />  <!-- 0x0B05 ASUS -->
+    <usb-device vendor-id="11780" /> <!-- 0x2E04 HMD / Nokia -->
+    <usb-device vendor-id="6610" />  <!-- 0x19D2 ZTE / nubia -->
+    <usb-device vendor-id="6127" />  <!-- 0x17EF Lenovo -->
+    <usb-device vendor-id="7379" />  <!-- 0x1CD3? reservado: não usado -->
+
+    <!--
+      iPhone (fabricante Apple, sem product-id), para a sondagem do CarPlay
+      (FeatureFlags.CARPLAY_HANDSHAKE_PROBE). Estar no filtro é o que faz o
+      Android conceder a permissão USB junto com o attach — inclusive no attach
+      do iPhone reenumerado depois do pedido 0x52 —, que é a carência que a
+      sondagem reaproveita do Android Auto. Efeito colateral conhecido: plugar
+      um iPhone abre o LeapLink; com a sondagem ligada é o desejado, porque ele
+      tem o que fazer com o aparelho.
+    -->
+    <usb-device vendor-id="1452" />  <!-- 0x05AC Apple -->
+
+    <!--
+      Dongle Carlinkit, para a sondagem (FeatureFlags.CARLINKIT_PROBE). Mesmo
+      motivo do iPhone: a permissão vem junto com o attach. Plugar o dongle abre
+      o LeapLink. Se outro app do dongle (o AutoPlay, por exemplo) também estiver
+      instalado, o Android pergunta qual abrir.
+    -->
+    <usb-device vendor-id="4884" product-id="5408" /> <!-- 0x1314:0x1520 -->
+    <usb-device vendor-id="4884" product-id="5409" /> <!-- 0x1314:0x1521 -->
+    <usb-device vendor-id="2276" product-id="448" />  <!-- 0x08E4:0x01C0, SKU alternativo -->
+</resources>

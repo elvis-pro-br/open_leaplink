@@ -58,3 +58,32 @@ internal fun LeapOsWheelSettings(viewModel: SettingsViewModel, serializedMap: St
         )
     }
 }
+
+@Composable
+internal fun DialogKeyCaptureWindowHook() {
+    val dialogView = androidx.compose.ui.platform.LocalView.current
+    DisposableEffect(dialogView) {
+        val provider = com.leaplink.app.input.findDialogWindowProvider(dialogView)
+        val window = provider?.window
+        val original = window?.callback
+        val callback = if (original != null) {
+            object : android.view.Window.Callback by original {
+                override fun dispatchKeyEvent(event: android.view.KeyEvent): Boolean {
+                    if (com.leaplink.app.input.KeyCaptureBus.handle(event,
+                            consume = com.leaplink.app.session.SessionManager.instanceOrNull()?.isProjectionInputActive() == true)) return true
+                    return original.dispatchKeyEvent(event)
+                }
+            }
+        } else {
+            null
+        }
+        if (window != null && callback != null) {
+            window.callback = callback
+        }
+        onDispose {
+            if (window != null && callback != null && window.callback === callback) {
+                window.callback = original
+            }
+        }
+    }
+}

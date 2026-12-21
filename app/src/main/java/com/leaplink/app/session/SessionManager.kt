@@ -1405,6 +1405,7 @@ class SessionManager(
     }
 
     private fun forwardVehicleData(vd: ControlMessage.VehicleData) {
+        val now = SystemClock.elapsedRealtime()
         val session = aasdkSession ?: return
         vd.speedKmh?.let { session.sendSpeed((it / 3.6f * 1000).toInt()) }
         // Edge-trigger low-cadence properties so each transition fires once.
